@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "zhijian"
+name = "defect_attribution"
 version = "0.1.0"
 description = "质检归因：统计过程控制+模型归因"
 readme = "README.md"
@@ -26,10 +26,10 @@ dev = [
 ]
 
 [project.scripts]
-zhijian = "zhijian.iface.cli:app"
+defect_attribution = "defect_attribution.iface.cli:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["zhijian"]
+packages = ["defect_attribution"]
 
 [tool.ruff]
 line-length = 100
@@ -39,4 +39,4 @@ target-version = "py310"
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["zhijian"]
+known-first-party = ["defect_attribution"]

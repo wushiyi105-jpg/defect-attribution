@@ -20,8 +20,8 @@ The model performs semantic judgement, evidence selection, attribution, routing,
 python -m venv .venv
 . .venv/bin/activate
 pip install -e ".[dev]"
-python -m zhijian intake --input examples/zhijian-case.json --out draft.json
-uvicorn zhijian.iface.web:app --reload
+python -m defect_attribution intake --input examples/defect-attribution-case.json --out draft.json
+uvicorn defect_attribution.iface.web:app --reload
 ```
 
 ## Author

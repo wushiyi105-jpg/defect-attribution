@@ -1,4 +1,4 @@
-"""FastAPI entry point for zhijian."""
+"""FastAPI entry point for defect_attribution."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -8,8 +8,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
-from zhijian import __version__
-from zhijian.domain.engine import CaseValidationError, build_draft
+from defect_attribution import __version__
+from defect_attribution.domain.engine import CaseValidationError, build_draft
 
 app = FastAPI(title="质检归因", version=__version__)
 templates = Jinja2Templates(directory=str(Path(__file__).resolve().parents[1] / "templates"))

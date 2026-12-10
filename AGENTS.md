@@ -1,6 +1,6 @@
 # AGENTS.md
 
-本仓属于 `next40-20261210`，任务 ID `next40-31-zhijian-20261210`。
+本仓属于 `next40-20261210`，任务 ID `next40-31-defect-attribution-20261210`。
 
 ## 必读
 
@@ -10,8 +10,8 @@
 
 ## 工程入口
 
-- CLI：`python -m zhijian intake --input examples/zhijian-case.json`
-- Web：`uvicorn zhijian.iface.web:app`
+- CLI：`python -m defect_attribution intake --input examples/defect-attribution-case.json`
+- Web：`uvicorn defect_attribution.iface.web:app`
 - 测试：`pytest -q`
 - 静态检查：`ruff check .`
 
