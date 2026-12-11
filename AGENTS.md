@@ -10,10 +10,11 @@
 
 ## 工程入口
 
-- CLI：`python -m defect_attribution intake --input examples/defect-attribution-case.json`
+- CLI：`python -m defect_attribution run --input examples/defect-attribution-case.json`
 - Web：`uvicorn defect_attribution.iface.web:app`
 - 测试：`pytest -q`
 - 静态检查：`ruff check .`
+- 合成证据：`python scripts/synthetic_evidence.py`（本地桩，不连真实模型）
 
 ## 硬约束
 

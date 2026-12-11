@@ -1,46 +1,111 @@
 {
   "case_id": "defect-attribution-synthetic-001",
-  "title": "质检归因",
-  "context": "合成输入，仅用于建仓与契约测试；正式任务须替换为真实授权数据并标注来源版本。",
+  "title": "缺陷原因复核计划",
+  "context": "合成输入：虚构产线五个工位的缺陷台账、SPC 控制图与维护记录，仅用于门禁与合成 HTTP 验证，不代表真实企业质量记录。",
   "facts": {
     "synthetic": true,
-    "scenario": "合成样例：质检归因；仅用于建仓与契约测试，不代表真实业务记录",
-    "bom_lines": [
+    "as_of": "2026-12-10",
+    "plant": {
+      "name": "合成精密制造一厂",
+      "line": "电动推杆壳体线",
+      "product": "P-220 壳体"
+    },
+    "policy": {
+      "version": "DA-POL-2026.3",
+      "window": "2026-11-01~2026-11-30"
+    },
+    "stations": [
+      {"station_id": "ST-10", "name": "下料", "process": "锯切下料"},
+      {"station_id": "ST-20", "name": "精车", "process": "车削外径"},
+      {"station_id": "ST-30", "name": "冲压", "process": "翻边成形"},
+      {"station_id": "ST-40", "name": "去毛刺", "process": "去毛刺与倒角"},
+      {"station_id": "ST-50", "name": "装配", "process": "总装压合"}
+    ],
+    "defects": [
+      {"defect_id": "DF-1101", "lot_id": "LOT-2601", "station_id": "ST-20", "shift": "B", "type": "SIZE", "severity": "major", "qty": 18, "inspected": 600, "at": "2026-11-03"},
+      {"defect_id": "DF-1102", "lot_id": "LOT-2602", "station_id": "ST-20", "shift": "B", "type": "SIZE", "severity": "critical", "qty": 6, "inspected": 600, "at": "2026-11-04"},
+      {"defect_id": "DF-1103", "lot_id": "LOT-2603", "station_id": "ST-20", "shift": "C", "type": "SIZE", "severity": "major", "qty": 20, "inspected": 600, "at": "2026-11-06"},
+      {"defect_id": "DF-1201", "lot_id": "LOT-2610", "station_id": "ST-30", "shift": "A", "type": "CRACK", "severity": "major", "qty": 14, "inspected": 800, "at": "2026-11-05"},
+      {"defect_id": "DF-1202", "lot_id": "LOT-2611", "station_id": "ST-30", "shift": "A", "type": "CRACK", "severity": "critical", "qty": 4, "inspected": 800, "at": "2026-11-07"},
+      {"defect_id": "DF-1203", "lot_id": "LOT-2612", "station_id": "ST-30", "shift": "B", "type": "CRACK", "severity": "major", "qty": 9, "inspected": 800, "at": "2026-11-09"},
+      {"defect_id": "DF-1301", "lot_id": "LOT-2620", "station_id": "ST-40", "shift": "C", "type": "BURR", "severity": "minor", "qty": 26, "inspected": 900, "at": "2026-11-08"},
+      {"defect_id": "DF-1302", "lot_id": "LOT-2621", "station_id": "ST-40", "shift": "C", "type": "BURR", "severity": "major", "qty": 12, "inspected": 900, "at": "2026-11-10"},
+      {"defect_id": "DF-1303", "lot_id": "LOT-2622", "station_id": "ST-40", "shift": "C", "type": "BURR", "severity": "critical", "qty": 3, "inspected": 900, "at": "2026-11-09"},
+      {"defect_id": "DF-1401", "lot_id": "LOT-2600", "station_id": "ST-10", "shift": "A", "type": "SIZE", "severity": "major", "qty": 15, "inspected": 1000, "at": "2026-11-02"},
+      {"defect_id": "DF-1402", "lot_id": "LOT-2604", "station_id": "ST-10", "shift": "B", "type": "SCRATCH", "severity": "minor", "qty": 11, "inspected": 1000, "at": "2026-11-11"},
+      {"defect_id": "DF-1501", "lot_id": "LOT-2630", "station_id": "ST-50", "shift": "A", "type": "ASSY", "severity": "major", "qty": 7, "inspected": 500, "at": "2026-11-12"},
+      {"defect_id": "DF-1502", "lot_id": "LOT-2631", "station_id": "ST-50", "shift": "B", "type": "SCRATCH", "severity": "minor", "qty": 5, "inspected": 500, "at": "2026-11-13"}
+    ],
+    "charts": [
       {
-        "part": "SYN-PART-001",
-        "qty": 2,
-        "unit_cost": 18.5
+        "chart_id": "SPC-10-LN",
+        "station_id": "ST-10",
+        "metric": "下料长度",
+        "unit": "mm",
+        "cl": 120.0,
+        "ucl": 120.4,
+        "lcl": 119.6,
+        "points": [119.9, 120.0, 120.1, 120.0, 119.8, 120.2, 120.1, 120.0, 119.9, 120.05, 120.45, 120.1, 120.0, 119.95, 120.1, 120.0]
+      },
+      {
+        "chart_id": "SPC-20-OD",
+        "station_id": "ST-20",
+        "metric": "外径",
+        "unit": "mm",
+        "cl": 20.0,
+        "ucl": 20.06,
+        "lcl": 19.94,
+        "points": [20.01, 20.02, 20.01, 20.03, 20.02, 20.04, 20.03, 20.02, 20.07, 20.03, 20.04, 20.02, 19.93, 20.01, 20.02, 20.03, 20.04, 20.05, 20.06, 20.08, 20.02, 19.99, 20.0, 20.01]
+      },
+      {
+        "chart_id": "SPC-30-FL",
+        "station_id": "ST-30",
+        "metric": "翻边高度",
+        "unit": "mm",
+        "cl": 5.0,
+        "ucl": 5.1,
+        "lcl": 4.9,
+        "points": [4.98, 5.01, 5.0, 5.02, 5.03, 5.11, 5.02, 5.01, 5.04, 5.05, 4.89, 5.03, 5.02, 5.04, 5.06, 5.03, 5.02, 5.01, 5.05, 5.04]
+      },
+      {
+        "chart_id": "SPC-40-BR",
+        "station_id": "ST-40",
+        "metric": "毛刺高度",
+        "unit": "mm",
+        "cl": 0.3,
+        "ucl": 0.5,
+        "lcl": 0.1,
+        "points": [0.31, 0.32, 0.33, 0.34, 0.35, 0.36, 0.37, 0.34, 0.35, 0.33, 0.32, 0.34, 0.36, 0.35, 0.33, 0.34]
+      },
+      {
+        "chart_id": "SPC-50-TQ",
+        "station_id": "ST-50",
+        "metric": "拧紧扭矩",
+        "unit": "N·m",
+        "cl": 8.0,
+        "ucl": 9.0,
+        "lcl": 7.0,
+        "points": [7.9, 8.1, 8.0, 8.2, 8.1, 7.8, 8.0, 8.3, 8.1, 8.0, 7.9, 8.2, 8.0, 8.1, 7.9, 8.0]
       }
     ],
-    "supplier_records": [
-      {
-        "supplier": "合成供应商",
-        "score": 82
-      }
-    ],
-    "spc": [
-      {
-        "sample": 1,
-        "value": 10.2,
-        "limit": 11.0
-      }
-    ],
-    "inventory": [
-      {
-        "sku": "SYN-SKU-002",
-        "age_days": 190,
-        "qty": 40
-      }
-    ]
+    "context": {
+      "maintenance": [
+        {"station_id": "ST-20", "label": "车刀更换", "at": "2026-11-02"},
+        {"station_id": "ST-30", "label": "模具修磨", "at": "2026-11-06"},
+        {"station_id": "ST-10", "label": "锯片更换", "at": "2026-10-20"}
+      ],
+      "material_changes": [
+        {"station_id": "ST-30", "label": "换用新钢卷批次", "at": "2026-11-04"},
+        {"station_id": "ST-50", "label": "换用新批次密封圈", "at": "2026-11-10"}
+      ]
+    }
   },
   "sources": [
-    {
-      "name": "质检归因合成样例",
-      "version": "2026-12-10",
-      "note": "synthetic fixture"
-    }
+    {"name": "合成缺陷台账", "version": "2026-11", "note": "synthetic fixture"},
+    {"name": "合成 SPC 控制图", "version": "2026-11", "note": "synthetic fixture"},
+    {"name": "合成分工位维护记录", "version": "2026-11", "note": "synthetic fixture"}
   ],
   "user_preferences": [
-    "待阶段 B 由用户输入补充"
+    "先复核关键缺陷工位，再按得分排跟进项"
   ]
 }
