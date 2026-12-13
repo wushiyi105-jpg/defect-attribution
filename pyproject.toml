@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "defect-attribution"
-version = "0.2.0"
+version = "0.3.0"
 description = "缺陷归因：依据 SPC 与缺陷事实的缺陷原因复核计划"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -44,3 +44,4 @@ known-first-party = ["defect_attribution"]
 [tool.ruff.lint.per-file-ignores]
 "defect_attribution/iface/cli.py" = ["B008"]
 "tests/fixture_model.py" = ["N802"]
+

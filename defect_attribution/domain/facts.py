@@ -564,11 +564,27 @@ def build_facts(case: dict[str, Any]) -> dict[str, Any]:
                     "sigma_shift",
                     "anomalous",
                     "support",
+                    "points",
                 )
             }
             for chart in charts
         ],
         "items": items,
+        "defects": [
+            {
+                "defect_id": item["defect_id"],
+                "lot_id": item["lot_id"],
+                "station_id": item["station_id"],
+                "shift": item["shift"],
+                "type": item["type"],
+                "severity": item["severity"],
+                "qty": item["qty"],
+                "inspected": item["inspected"],
+                "at": item["at"].isoformat(),
+                "weighted": item["weighted"],
+            }
+            for item in defects
+        ],
         "item_ids": [item["item_id"] for item in items],
         "blocking_ids": blocking_ids,
         "composition": parts,

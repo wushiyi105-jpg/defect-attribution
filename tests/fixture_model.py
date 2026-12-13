@@ -123,13 +123,18 @@ def envelope(output: dict[str, Any]) -> dict[str, Any]:
 
 class _Handler(BaseHTTPRequestHandler):
     output: dict[str, Any] = {}
+    queue: list[str] = []
     calls: list[dict[str, Any]] = []
 
     def do_POST(self) -> None:  # noqa: N802 - http.server API
         length = int(self.headers.get("Content-Length", "0"))
         body = json.loads(self.rfile.read(length).decode("utf-8"))
         type(self).calls.append(body)
-        payload = json.dumps(envelope(type(self).output), ensure_ascii=False).encode("utf-8")
+        if type(self).queue:
+            content = type(self).queue.pop(0)
+        else:
+            content = json.dumps(type(self).output, ensure_ascii=False)
+        payload = json.dumps(envelope(content), ensure_ascii=False).encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(payload)))
@@ -145,12 +150,17 @@ class StubModel:
 
     def __init__(self, output: dict[str, Any]) -> None:
         self.output = output
+        self.queue: list[str] = []
         self.calls: list[dict[str, Any]] = []
         self._server: ThreadingHTTPServer | None = None
         self._thread: threading.Thread | None = None
 
     def __enter__(self) -> StubModel:
-        handler = type("Handler", (_Handler,), {"output": self.output, "calls": self.calls})
+        handler = type(
+            "Handler",
+            (_Handler,),
+            {"output": self.output, "queue": self.queue, "calls": self.calls},
+        )
         self._server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
         self._thread = threading.Thread(target=self._server.serve_forever, daemon=True)
         self._thread.start()

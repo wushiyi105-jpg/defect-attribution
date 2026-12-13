@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 - 2026-12-13
+
+- 阶段 C：7 个只读工具、tool-or-final 计划（最多 5 步）、Agent 运行与确认重放落地。
+- 模型先取证再归因：依据工位、缺陷、控制图、假设与来源 observation 生成缺陷原因复核计划。
+- CLI 增至 10 主命令 + `settings` 4 子命令；Web 增至 24 个 `@app` 路由与 8 个页面。
+- 新增 BYOK 设置页、Agent 执行页、工作台、报告列表与边界页；新增 10 张桌面/移动截图。
+- CI 增至 26 步，新增 Agent evidence 与 artifact；新增 `docs/PAGES.md`、`docs/SELF_CHECK.md`。
+
 ## 0.2.0 - 2026-12-11
 
 - 阶段 B：SPC 信号、缺陷加权、四类证据评分与原因假设排序落地。

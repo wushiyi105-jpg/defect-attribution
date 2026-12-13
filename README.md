@@ -4,10 +4,10 @@
 
 ## 当前阶段
 
-阶段 B：SPC 信号 + 缺陷加权 + 原因假设排序 + 运行时模型取舍 + 20 项门禁已实现。
-程序按「缺陷分布 40 / 控制图 30 / 严重度 20 / 上下文 10」四类证据给每个工位的可能原因
-假设打分，并把达标假设整理成候选清单；运行时模型负责从中挑出本轮真正要复核的几条，
-写清原因假设、复核方法与判断边界。
+阶段 C：在阶段 B 的 SPC 信号、缺陷加权、原因假设排序与 20 项门禁之上，补齐运行时 Agent
+工具取证、可回放计划、独立领取与确认、多页 UI 与 BYOK。模型收到任务后先读取只读工具
+observation（工位、缺陷、控制图、假设、构成、来源），再给出原因假设与复核顺序；程序
+先算的加权、不良率、信号、得分、排序与门禁一律不得改写。
 
 ## 核心模型任务
 
@@ -34,13 +34,17 @@ export DEFECT_ATTRIBUTION_MODEL_BASE_URL=http://127.0.0.1:8000/v1
 export DEFECT_ATTRIBUTION_MODEL_API_KEY=synthetic-key
 export DEFECT_ATTRIBUTION_MODEL_NAME=synthetic-model
 defect_attribution run --input examples/defect-attribution-case.json
+defect_attribution agent-run --input examples/defect-attribution-case.json
 uvicorn defect_attribution.iface.web:app --reload
 ```
 
-- CLI 8 命令：`intake`、`run`、`show`、`export`、`revise`、`confirm`、`history`、`doctor`。
-- Web 11 端点：`/`、`/intake`、`POST /reports`、`GET /reports`、`/reports/{id}`、
-  `/reports/{id}/page`、`/reports/{id}/sheet`、`/reports/{id}/edits`、
-  `/reports/{id}/confirm`、`/sample`、`/healthz`。
+- CLI 10 命令：`intake`、`run`、`show`、`export`、`revise`、`confirm`、`history`、`doctor`、
+  `agent-run`、`agent-confirm`，另有 `settings show/save/test/clear`。
+- Agent 工具：`defect_overview`、`station_detail`、`chart_detail`、`defect_detail`、
+  `hypothesis_detail`、`composition_detail`、`source_lookup`；单次计划最多 5 步，成稿前
+  至少调用两个不同工具，计划、observation 与成稿均可回放校验。
+- Web 24 个 `@app` 路由 + `/static`：8 个页面（首页、工作台、录入、报告列表、Agent、
+  详情、设置、关于）与报告/Agent/BYOK 接口。页面清单见 `docs/PAGES.md`。
 - 结果落 SQLite（默认 `build/defect-attribution.sqlite3`，表 `defect_sheets`），确认后不可改稿。
 
 ## 归因口径
