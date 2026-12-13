@@ -3,7 +3,7 @@
 - 项目：`defect-attribution`（缺陷原因复核计划）
 - 批次：`next40-20261210`
 - 版本：`0.3.0`
-- 同 SHA CI：Python 3.10 / 3.12 双 job（run 号与实际 SHA 见 `reviews/.../defect-attribution-REPORT.md`）
+- 同 SHA CI：Python 3.10 / 3.12 双 job 全部成功，每 job 26 步，JUnit 各 **60 个测试用例、0 失败 / 0 错误**（run 号与实际 SHA 见 `reviews/.../defect-attribution-REPORT.md`）
 - 证据：8 个 artifact（junit ×2、sheet ×2、synthetic-evidence ×2、agent-evidence ×2）
 - 自评：**92 / 100**（达标线 85）
 
@@ -26,7 +26,7 @@
 - 合成证据：`DA-2797E24B168E`，`gate=True checks=20 failed=[]`，`http_requests=1`，5 工位 / 13 起缺陷 / 5 张控制图、150 件不良、不良率 1.52%、候选 10 条（优先 5）、总分 430.6817、成稿 9979 B。
 - Agent 证据：3 步、2 个不同工具、20 项门禁；`plan_sha256=953e3a4e…`、`final_sha256=abe82aec…`、`trace_sha256=f5573f8e…`、`plan_bytes=9711`。
 - 页面冒烟：8 页与 `/static/app.css` 全部 HTTP 200；Edge headless 实拍 10 张截图（8 桌面 1440×1000 + 2 移动 390×844）。
-- 测试：新增 7 个 Agent/UI/BYOK 用例；总用例数与结果以远端同 SHA CI 的 JUnit 为准。
+- 测试：新增 7 个 Agent/UI/BYOK 用例；同 SHA CI 两版本各 **60 例、0 失败 0 错误**。
 - 按批次约束未在本机运行项目 pytest/E2E，测试结论以远端同 SHA CI 为准。
 
 ## 3. 评分明细（透明口径）
