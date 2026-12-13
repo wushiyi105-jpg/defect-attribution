@@ -113,8 +113,8 @@ def build_output(facts: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def envelope(output: dict[str, Any]) -> dict[str, Any]:
-    content = json.dumps(output, ensure_ascii=False)
+def envelope(output: dict[str, Any] | str) -> dict[str, Any]:
+    content = output if isinstance(output, str) else json.dumps(output, ensure_ascii=False)
     return {
         "id": "chatcmpl-synthetic",
         "choices": [{"index": 0, "message": {"role": "assistant", "content": content}}],
