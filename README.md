@@ -90,4 +90,4 @@ tests/          契约、事实、模型、门禁与流程测试
 
 ## 作者
 
-小米 · GitHub @wushiyi105-jpg · 17612850106
+Lucian Vale · GitHub @wushiyi105-jpg · LoretaKlohs@outlook.com

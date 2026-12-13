@@ -50,4 +50,4 @@ charts, 150 defective pieces out of 9,900 inspected (1.52%), 10 candidate hypoth
 
 ## Author
 
-Xiaomi · GitHub @wushiyi105-jpg · 17612850106
+Lucian Vale · GitHub @wushiyi105-jpg · LoretaKlohs@outlook.com

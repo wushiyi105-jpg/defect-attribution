@@ -130,6 +130,6 @@ def test_packaging_and_schema_are_aligned() -> None:
     assert 'version = "0.3.0"' in text
     assert defect_attribution.__version__ == "0.3.0"
     assert 'defect_attribution = "defect_attribution.iface.cli:app"' in text
-    assert "小米" in text and "17612850106" in text
+    assert "Lucian Vale" in text and "LoretaKlohs@outlook.com" in text
     assert set(spec.OUTPUT_KEYS) == {"summary", "findings", "composition", "checks", "risks"}
     assert len(spec.CHECK_IDS) == spec.GATE_CHECKS == 20
