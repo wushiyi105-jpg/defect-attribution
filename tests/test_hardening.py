@@ -25,7 +25,7 @@ runner = CliRunner()
 
 
 def _base_record(config, case, tmp_path):
-    output = build_output(build_facts(case))
+    build_output(build_facts(case))
     record, gate = run_report(case, config=config, store=PlanStore(tmp_path / "base.sqlite3"))
     assert gate["passed"] is True
     return record
