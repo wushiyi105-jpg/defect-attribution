@@ -123,18 +123,31 @@ def envelope(output: dict[str, Any] | str) -> dict[str, Any]:
 
 class _Handler(BaseHTTPRequestHandler):
     output: dict[str, Any] = {}
+    content: str = ""
     queue: list[str] = []
     calls: list[dict[str, Any]] = []
+    exchanges: list[dict[str, Any]] = []
 
     def do_POST(self) -> None:  # noqa: N802 - http.server API
         length = int(self.headers.get("Content-Length", "0"))
         body = json.loads(self.rfile.read(length).decode("utf-8"))
-        type(self).calls.append(body)
         if type(self).queue:
             content = type(self).queue.pop(0)
+        elif type(self).content:
+            content = type(self).content
         else:
             content = json.dumps(type(self).output, ensure_ascii=False)
-        payload = json.dumps(envelope(content), ensure_ascii=False).encode("utf-8")
+        response = envelope(content)
+        type(self).calls.append(body)
+        type(self).exchanges.append(
+            {
+                "path": self.path,
+                "authorization": self.headers.get("Authorization", ""),
+                "request": body,
+                "response": response,
+            }
+        )
+        payload = json.dumps(response, ensure_ascii=False).encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(payload)))
@@ -150,8 +163,10 @@ class StubModel:
 
     def __init__(self, output: dict[str, Any]) -> None:
         self.output = output
+        self.content = ""
         self.queue: list[str] = []
         self.calls: list[dict[str, Any]] = []
+        self.exchanges: list[dict[str, Any]] = []
         self._server: ThreadingHTTPServer | None = None
         self._thread: threading.Thread | None = None
 
@@ -159,7 +174,13 @@ class StubModel:
         handler = type(
             "Handler",
             (_Handler,),
-            {"output": self.output, "queue": self.queue, "calls": self.calls},
+            {
+                "output": self.output,
+                "content": self.content,
+                "queue": self.queue,
+                "calls": self.calls,
+                "exchanges": self.exchanges,
+            },
         )
         self._server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
         self._thread = threading.Thread(target=self._server.serve_forever, daemon=True)

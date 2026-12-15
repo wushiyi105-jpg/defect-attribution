@@ -35,7 +35,32 @@ jobs:
         run: python -m compileall -q defect_attribution tests scripts
 
       - name: Test
+        env:
+          DEFECT_ATTRIBUTION_TEST_EVIDENCE: build/test-evidence
         run: pytest -q --junitxml=junit.xml
+
+      - name: Verify test evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("build/test-evidence")
+          manifest = json.loads((root / "manifest.json").read_text("utf-8"))
+          verification = json.loads((root / "manifest-verification.json").read_text("utf-8"))
+          live = json.loads((root / "live-byok.json").read_text("utf-8"))
+          assert len(manifest["files"]) == 19, len(manifest["files"])
+          assert verification["all_ok"] is True, verification
+          assert not verification["mismatches"], verification
+          assert live["saved_a_uses_key_a"] is True
+          assert live["saved_b_uses_key_b"] is True
+          assert live["clear_sends_no_bearer"] is True
+          assert live["environment_overrides_saved_base"] is True
+          assert live["environment_key_is_used"] is True
+          assert live["clear_did_not_delete_external"] is True
+          assert json.loads((root / "tamper.json").read_text("utf-8"))["detected"] is True
+          print("test evidence ok", len(manifest["files"]))
+          PY
 
       - name: Synthetic evidence
         run: |
@@ -237,6 +262,14 @@ jobs:
         with:
           name: junit-${{ matrix.python-version }}
           path: junit.xml
+          if-no-files-found: warn
+
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-evidence-${{ matrix.python-version }}
+          path: build/test-evidence
           if-no-files-found: warn
 
       - name: Upload evidence

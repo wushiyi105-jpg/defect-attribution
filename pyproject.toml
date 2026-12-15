@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "defect-attribution"
-version = "0.3.0"
+version = "0.3.1"
 description = "缺陷归因：依据 SPC 与缺陷事实的缺陷原因复核计划"
 readme = "README.md"
 requires-python = ">=3.10"

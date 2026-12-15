@@ -157,7 +157,16 @@ def test_agent_endpoint_maps_plan_error(client, case: dict, facts: dict, served)
     assert "final before any successful tool call" in response.json()["detail"]
 
 
-def test_settings_api_masks_key(client) -> None:
+def test_settings_api_masks_key(client, monkeypatch) -> None:
+    for name in (
+        "LLM_BASE_URL",
+        "LLM_MODEL",
+        "LLM_API_KEY",
+        "DEFECT_ATTRIBUTION_MODEL_BASE_URL",
+        "DEFECT_ATTRIBUTION_MODEL_API_KEY",
+        "DEFECT_ATTRIBUTION_MODEL_NAME",
+    ):
+        monkeypatch.setenv(name, "")
     saved = client.post(
         "/settings/api",
         json={

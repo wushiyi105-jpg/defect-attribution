@@ -65,6 +65,22 @@ def report(
 
 
 @pytest.fixture()
+def model_env(
+    served: fixture_model.StubModel, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> Iterator[fixture_model.StubModel]:
+    monkeypatch.setenv("DEFECT_ATTRIBUTION_DB", str(tmp_path / "settings.sqlite3"))
+    monkeypatch.setenv("DEFECT_ATTRIBUTION_MODEL_BASE_URL", served.base_url)
+    monkeypatch.setenv("DEFECT_ATTRIBUTION_MODEL_API_KEY", "synthetic-key")
+    monkeypatch.setenv("DEFECT_ATTRIBUTION_MODEL_NAME", "synthetic-model")
+    monkeypatch.setenv("DEFECT_ATTRIBUTION_MODEL_TIMEOUT", "10")
+    for name in ("LLM_BASE_URL", "LLM_MODEL", "LLM_API_KEY", "LLM_TIMEOUT_SECONDS"):
+        monkeypatch.setenv(name, "")
+    monkeypatch.delenv("DEFECT_ATTRIBUTION_SYNTHETIC_EVIDENCE", raising=False)
+    monkeypatch.delenv("DEFECT_ATTRIBUTION_AGENT_EVIDENCE", raising=False)
+    yield served
+
+
+@pytest.fixture()
 def client(
     case: dict[str, Any],
     served: fixture_model.StubModel,
@@ -76,6 +92,8 @@ def client(
     monkeypatch.setenv("DEFECT_ATTRIBUTION_MODEL_API_KEY", "synthetic-key")
     monkeypatch.setenv("DEFECT_ATTRIBUTION_MODEL_NAME", "synthetic-model")
     monkeypatch.setenv("DEFECT_ATTRIBUTION_MODEL_TIMEOUT", "10")
+    for name in ("LLM_BASE_URL", "LLM_MODEL", "LLM_API_KEY", "LLM_TIMEOUT_SECONDS"):
+        monkeypatch.setenv(name, "")
     from fastapi.testclient import TestClient
 
     from defect_attribution.iface.web import app
