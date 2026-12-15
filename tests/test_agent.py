@@ -165,6 +165,7 @@ def test_settings_api_masks_key(client, monkeypatch) -> None:
         "DEFECT_ATTRIBUTION_MODEL_BASE_URL",
         "DEFECT_ATTRIBUTION_MODEL_API_KEY",
         "DEFECT_ATTRIBUTION_MODEL_NAME",
+        "DEFECT_ATTRIBUTION_MODEL_TIMEOUT",
     ):
         monkeypatch.setenv(name, "")
     saved = client.post(
